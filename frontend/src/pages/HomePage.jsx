@@ -33,9 +33,12 @@ export const HomePage = () => {
   const [showAllCatalog, setShowAllCatalog] = useState(false);
   const [isHeroOrderOpen, setIsHeroOrderOpen] = useState(false);
 
-  const cleanHeroImage = settings?.heroBannerUrl && !settings.heroBannerUrl.includes('togway_commercial_banner')
+  const cleanHeroImage = settings?.heroBannerUrl
+    && !settings.heroBannerUrl.includes('togway_commercial_banner')
+    && !settings.heroBannerUrl.includes('hero_banner.jpg')
+    && !settings.heroBannerUrl.includes('streetwear_hoodie.jpg')
     ? settings.heroBannerUrl
-    : './images/hero_banner.jpg';
+    : './images/hero_genz_streetwear.jpg';
 
   useEffect(() => {
     const loadHomeData = async () => {
@@ -128,8 +131,14 @@ export const HomePage = () => {
 
   return (
     <div className="unisex-home-page" style={{ backgroundColor: 'transparent', color: '#111827', width: '100%', maxWidth: '100%', overflowX: 'hidden' }}>
-      {/* 1. STATIC EDITORIAL HERO — Silky Charcoal-to-Warm-Grey Gradient */}
+      {/* 1. STATIC EDITORIAL HERO — Gen-Z Streetwear Blended Right */}
       <section className="hero-editorial-section">
+        <img
+          src={cleanHeroImage}
+          alt="TOG WAY Streetwear Editorial"
+          className="hero-editorial-bg-img"
+          onError={(e) => { e.currentTarget.src = './images/hero_genz_streetwear.jpg'; }}
+        />
         <div className="hero-editorial-overlay" />
 
         <div className="container" style={{ position: 'relative', zIndex: 3, width: '100%' }}>
@@ -157,29 +166,35 @@ export const HomePage = () => {
                 TOG WAY - UNISEX CLOTHING STORE
               </span>
 
-              <h1 style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2.2rem, 4.4vw, 3.65rem)',
-                fontWeight: '900',
-                lineHeight: '1.06',
-                color: '#FFFFFF',
-                letterSpacing: '-0.025em',
-                marginBottom: '1rem',
-                textTransform: 'uppercase',
-                textShadow: '0 2px 16px rgba(0, 0, 0, 0.22)',
-              }}>
-                STYLE THAT MOVES WITH YOU.
+              <h1
+                className="hero-editorial-headline"
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(2.2rem, 4.4vw, 3.65rem)',
+                  fontWeight: '900',
+                  lineHeight: '1.06',
+                  color: '#FFFFFF',
+                  letterSpacing: '-0.025em',
+                  marginBottom: '1rem',
+                  textTransform: 'uppercase',
+                  textShadow: '0 2px 16px rgba(0, 0, 0, 0.22)',
+                }}
+              >
+                YOUR STYLE, OUR WAY.
               </h1>
 
-              <p style={{
-                fontSize: 'clamp(0.95rem, 1.45vw, 1.1rem)',
-                color: 'rgba(241, 245, 249, 0.92)',
-                lineHeight: '1.6',
-                marginBottom: '2rem',
-                maxWidth: '460px',
-                fontWeight: '400',
-              }}>
-                Premium Unisex Clothing. Relaxed drapes and structured silhouettes designed for all.
+              <p
+                className="hero-editorial-subtext"
+                style={{
+                  fontSize: 'clamp(0.95rem, 1.45vw, 1.1rem)',
+                  color: 'rgba(241, 245, 249, 0.92)',
+                  lineHeight: '1.6',
+                  marginBottom: '2rem',
+                  maxWidth: '460px',
+                  fontWeight: '400',
+                }}
+              >
+                Everyday unisex essentials crafted for effortless comfort and modern street style.
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.875rem', alignItems: 'center' }}>
@@ -210,15 +225,6 @@ export const HomePage = () => {
                   <span>WHATSAPP ORDER</span>
                 </button>
               </div>
-            </div>
-
-            {/* Right-aligned Clean Replaceable Hero Image */}
-            <div className="hero-editorial-image-frame">
-              <img
-                src={cleanHeroImage}
-                alt="TOG WAY Unisex Clothing Store"
-                onError={(e) => { e.currentTarget.src = './images/hero_banner.jpg'; }}
-              />
             </div>
           </div>
         </div>
@@ -466,89 +472,6 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* 4. EDITORIAL UNISEX BANNERS */}
-      <section style={{ padding: '1rem 0 3.5rem 0', backgroundColor: 'transparent' }}>
-        <div className="container">
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '1.5rem',
-          }}>
-            {/* Banner 1: Hoodies & 5-Sleeve */}
-            <div className="editorial-banner-card">
-              <img
-                src={settings?.editorialBanner1Url || './images/streetwear_hoodie.jpg'}
-                alt="Heavyweight Hoodies & 5-Sleeve"
-                className="editorial-banner-bg"
-                style={{ objectPosition: 'top center' }}
-                loading="lazy"
-              />
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(to top, rgba(10, 14, 26, 0.92) 0%, rgba(10, 14, 26, 0.42) 58%, transparent 100%)',
-              }} />
-              <div style={{ position: 'relative', zIndex: 2 }}>
-                <span style={{ color: '#FBBF24', fontSize: '0.78rem', fontWeight: '800', letterSpacing: '0.08em' }}>
-                  FEATURED EDITORIAL
-                </span>
-                <h3 style={{ fontSize: '1.8rem', color: '#FFFFFF', margin: '0.4rem 0 0.5rem 0', fontWeight: '800' }}>
-                  Heavyweight Hoodies & 5-Sleeve
-                </h3>
-                <p style={{ color: '#F1F5F9', fontSize: '0.9rem', marginBottom: '1.25rem', maxWidth: '420px', opacity: 0.9 }}>
-                  400 GSM French Terry and 260 GSM bio-washed combed cotton engineered for all.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => scrollToCatalog('HOODIES')}
-                  className="hero-btn-primary"
-                  style={{ padding: '0.68rem 1.4rem', fontSize: '0.78rem' }}
-                >
-                  <span>Shop Hoodies</span>
-                  <ArrowRight size={14} className="hero-btn-arrow" />
-                </button>
-              </div>
-            </div>
-
-            {/* Banner 2: Pants & Track Pants */}
-            <div className="editorial-banner-card">
-              <img
-                src={settings?.editorialBanner2Url || './images/relaxed_trousers.jpg'}
-                alt="Pants & Track Pants"
-                className="editorial-banner-bg"
-                style={{ objectPosition: 'top center' }}
-                loading="lazy"
-              />
-              <div style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(to top, rgba(10, 14, 26, 0.92) 0%, rgba(10, 14, 26, 0.42) 58%, transparent 100%)',
-              }} />
-              <div style={{ position: 'relative', zIndex: 2 }}>
-                <span style={{ color: '#FBBF24', fontSize: '0.78rem', fontWeight: '800', letterSpacing: '0.08em' }}>
-                  EFFORTLESS DRAPING
-                </span>
-                <h3 style={{ fontSize: '1.8rem', color: '#FFFFFF', margin: '0.4rem 0 0.5rem 0', fontWeight: '800' }}>
-                  Pants & Track Pants
-                </h3>
-                <p style={{ color: '#F1F5F9', fontSize: '0.9rem', marginBottom: '1.25rem', maxWidth: '420px', opacity: 0.9 }}>
-                  Double pleats and wide-leg cargo silhouettes designed to fit every body effortlessly.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => scrollToCatalog('TRACK PANTS')}
-                  className="hero-btn-primary"
-                  style={{ padding: '0.68rem 1.4rem', fontSize: '0.78rem' }}
-                >
-                  <span>Shop Track Pants</span>
-                  <ArrowRight size={14} className="hero-btn-arrow" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 5. FRESH DROPS SECTION */}
       <section className="section-padding" style={{ backgroundColor: 'rgba(248, 249, 250, 0.45)' }}>
         <div className="container">
@@ -596,7 +519,7 @@ export const HomePage = () => {
             </button>
           </div>
 
-          <div style={{
+          <div className="store-products-grid" style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
             gap: '1.5rem',

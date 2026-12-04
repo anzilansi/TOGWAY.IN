@@ -425,24 +425,39 @@ button {
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: linear-gradient(110deg, #272B36 0%, #4E535F 36%, #ACA9A1 68%, #E6E2D9 100%);
+  background-color: #212530;
+}
+
+.hero-editorial-bg-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .hero-editorial-overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background:
     linear-gradient(
       90deg,
-      rgba(35, 39, 49, 0.92) 0%,
-      rgba(56, 61, 72, 0.55) 40%,
-      rgba(172, 169, 161, 0.12) 72%,
-      rgba(230, 226, 217, 0.0) 100%
+      #212530 0%,
+      #212530 30%,
+      rgba(33, 37, 48, 0.92) 42%,
+      rgba(33, 37, 48, 0.56) 56%,
+      rgba(33, 37, 48, 0.14) 74%,
+      rgba(33, 37, 48, 0) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(26, 30, 39, 0.38) 0%,
-      rgba(26, 30, 39, 0) 20%
+      rgba(22, 25, 34, 0.45) 0%,
+      rgba(22, 25, 34, 0) 22%
     );
   pointer-events: none;
 }
@@ -464,15 +479,15 @@ button {
 .hero-editorial-image-frame {
   position: relative;
   width: 100%;
-  max-width: 540px;
+  max-width: 520px;
   margin-left: auto;
   aspect-ratio: 4 / 5;
   max-height: 74vh;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background-color: rgba(39, 43, 54, 0.35);
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.24);
+  border: none;
+  background-color: transparent;
 }
 
 .hero-editorial-image-frame img {
@@ -574,13 +589,18 @@ button {
     min-height: 100vh;
   }
 
+  .hero-editorial-bg-img {
+    width: 100%;
+    object-position: 72% top;
+  }
+
   .hero-editorial-overlay {
     background:
       linear-gradient(
         to bottom,
-        rgba(35, 39, 49, 0.85) 0%,
-        rgba(56, 61, 72, 0.55) 60%,
-        rgba(172, 169, 161, 0.25) 100%
+        rgba(24, 27, 36, 0.58) 0%,
+        rgba(24, 27, 36, 0.45) 45%,
+        rgba(24, 27, 36, 0.88) 100%
       );
   }
 }
@@ -708,10 +728,89 @@ button {
     padding-right: 1rem !important;
   }
 
-  /* Mobile Storefront Product Grids & Banners */
+  /* Mobile Storefront Product Grids (Flipkart-Style Compact 2-Column) & Hero Scaling */
+  .hero-editorial-grid {
+    padding-top: 5.5rem !important;
+    padding-bottom: 2.25rem !important;
+    gap: 1.5rem !important;
+  }
+
+  .hero-editorial-headline {
+    font-size: clamp(1.65rem, 6.8vw, 2.2rem) !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  .hero-editorial-subtext {
+    font-size: 0.88rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-whatsapp {
+    padding: 0.7rem 1.1rem !important;
+    font-size: 0.74rem !important;
+  }
+
+  .hero-editorial-image-frame {
+    max-height: 360px !important;
+  }
+
+  .category-bubble-ring {
+    width: 66px !important;
+    height: 66px !important;
+    margin-bottom: 0.4rem !important;
+  }
+
   .store-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.75rem !important;
+    gap: 0.65rem !important;
+  }
+
+  .tss-product-card {
+    border-radius: 6px !important;
+  }
+
+  .tss-card-body {
+    padding: 0.55rem !important;
+  }
+
+  .tss-card-title {
+    font-size: 0.78rem !important;
+    line-height: 1.28 !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .tss-card-price {
+    font-size: 0.92rem !important;
+  }
+
+  .tss-card-colors {
+    gap: 0.25rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .tss-card-colors button {
+    height: 18px !important;
+    padding: 0 5px !important;
+    font-size: 0.6rem !important;
+  }
+
+  .tss-card-sizes {
+    gap: 0.22rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .tss-card-sizes button {
+    min-width: 22px !important;
+    height: 20px !important;
+    padding: 0 4px !important;
+    font-size: 0.62rem !important;
+  }
+
+  .tss-card-wa-btn {
+    padding: 0.46rem 0.5rem !important;
+    font-size: 0.68rem !important;
+    gap: 0.3rem !important;
   }
 
   .store-two-col-grid {
@@ -799,7 +898,7 @@ button {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 340px) {
   .store-products-grid {
     grid-template-columns: 1fr !important;
   }

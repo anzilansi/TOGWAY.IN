@@ -255,12 +255,19 @@ export const ProductCard = ({ product }) => {
             <span style={{ fontSize: '0.7rem', color: '#64748B', fontWeight: '700', marginRight: '4px' }}>
               Sizes:
             </span>
-            {product.variants.map((v) => {
-              const available = !isOutOfStock && v.stockQuantity > 0;
+            {Array.from(new Set(product.variants.map((v) => v.size))).map((sizeLabel) => {
+              const v = resolveVariant(product, sizeLabel, selectedColor)
+                || product.variants.find((item) => item.size === sizeLabel);
+              const available = !isOutOfStock && v && v.stockQuantity > 0;
               return (
                 <span
-                  key={v.id}
-                  onClick={(e) => handleQuickAdd(e, v)}
+                  key={sizeLabel}
+                  onClick={(e) => {
+                    if (available) {
+                      setSelectedSize(sizeLabel);
+                      handleQuickAdd(e, v);
+                    }
+                  }}
                   className={`quick-size-chip ${available ? '' : 'disabled'}`}
                   style={{
                     fontSize: '0.72rem',
@@ -275,9 +282,9 @@ export const ProductCard = ({ product }) => {
                     opacity: available ? 1 : 0.45,
                     transition: 'all 0.15s ease',
                   }}
-                  title={available ? `Add size ${v.size} to bag` : 'Out of stock'}
+                  title={available ? `Add size ${sizeLabel} to bag` : 'Out of stock'}
                 >
-                  {v.size}
+                  {sizeLabel}
                 </span>
               );
             })}
@@ -286,7 +293,7 @@ export const ProductCard = ({ product }) => {
       </Link>
 
       {/* 2. Product Info */}
-      <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
+      <div className="tss-card-body" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between' }}>
         <div>
           {/* Category Tag & Color Count */}
           <div style={{
@@ -319,6 +326,7 @@ export const ProductCard = ({ product }) => {
           {/* Product Title */}
           <Link
             to={`/product/${product.slug}`}
+            className="tss-card-title"
             style={{
               textDecoration: 'none',
               color: '#1E2238',
@@ -339,7 +347,7 @@ export const ProductCard = ({ product }) => {
         {/* Pricing Row */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
-            <span style={{ fontSize: '1.1rem', fontWeight: '800', color: '#111827' }}>
+            <span className="tss-card-price" style={{ fontSize: '1.1rem', fontWeight: '800', color: '#111827' }}>
               ₹{price.toLocaleString('en-IN')}
             </span>
 
@@ -364,7 +372,7 @@ export const ProductCard = ({ product }) => {
 
           {/* Interactive Color & Size Selectors */}
           {colorOptions.length > 0 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '0.55rem' }}>
+            <div className="tss-card-colors" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '0.55rem' }}>
               <span style={{ fontSize: '0.7rem', fontWeight: '700', color: '#64748B', marginRight: '0.15rem' }}>
                 COLOR:
               </span>
@@ -417,7 +425,7 @@ export const ProductCard = ({ product }) => {
 
           {/* Interactive Size Selector Pills */}
           {product.variants && product.variants.length > 0 && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+            <div className="tss-card-sizes" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
               <span style={{ fontSize: '0.7rem', fontWeight: '700', color: '#64748B', marginRight: '0.15rem' }}>
                 SIZE:
               </span>
@@ -482,7 +490,7 @@ export const ProductCard = ({ product }) => {
           ) : (
             <button
               onClick={handleWhatsAppOrder}
-              className="btn btn-whatsapp"
+              className="btn btn-whatsapp tss-card-wa-btn"
               style={{
                 width: '100%',
                 padding: '0.6rem',
